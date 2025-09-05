@@ -61,11 +61,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    color: '#fff',
+    color: '#000000ff',
     fontSize: 28,
     fontWeight: 'bold',
     textAlign: 'center',
     marginBottom: 20,
+    fontFamily: theme.fonts.primary,
   },
   detailsContainer: {
     padding: 15,
@@ -82,27 +83,26 @@ const styles = StyleSheet.create({
 
   },
   label: {
-    fontWeight: 'bold',
     color: theme.colours.secondary,
-    fontFamily: theme.fonts.primary,
+    fontFamily: theme.fonts.header,
   },
   value: {
-    color: theme.colours.secondary,
+    color: theme.colours.textDark,
+    textDecorationLine: 'underline',
+    fontFamily: theme.fonts.mont,
+    fontWeight: 900,
   },
   button: {
-    marginTop: 20,
-    padding: 15,
     backgroundColor: '#fff',
-    borderRadius: 10,
-    maxWidth: 194,
-    maxHeight: 41,
+    paddingVertical: 12,
+    paddingHorizontal: 28,
+    borderRadius: 50,
+    shadowColor: theme.colours.shadow,
     alignSelf: 'center',
-    display: 'flex',
-    justifyContent: 'center',
   },
   buttonText: {
     color: theme.colours.primary,
-    fontFamily: theme.fonts.primary,
-    fontWeight: theme.fonts.large,
+    fontFamily: theme.fonts.header,
   },
+
 });

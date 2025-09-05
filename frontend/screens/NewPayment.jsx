@@ -1,8 +1,17 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, FlatList, StyleSheet, ScrollView, Image } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  FlatList,
+  StyleSheet,
+  ScrollView,
+  Image,
+} from 'react-native';
 import theme from '../styles/theme';
 import names from '../utils/names';
-import { useNavigation } from '@react-navigation/native';
+import BackButton from '../components/BackButton';
 
 const defaultProfileImage = require('../assets/default-profile-image.png');
 
@@ -13,7 +22,6 @@ export default function NewPayment({ navigation }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [availableContacts, setAvailableContacts] = useState(names.slice(0, 10));
 
-
   const handleNext = () => {
     if (step === 1 && amount) setStep(2);
   };
@@ -23,7 +31,6 @@ export default function NewPayment({ navigation }) {
       navigation.navigate('Review', { amount, selectedContacts });
     }
   };
-  
 
   const addContact = (contact) => {
     setSelectedContacts((prev) => [...prev, contact]);
@@ -35,30 +42,37 @@ export default function NewPayment({ navigation }) {
     setAvailableContacts((prev) => [...prev, contact]);
   };
 
-  const filteredContacts = availableContacts.filter(contact => 
+  const filteredContacts = availableContacts.filter((contact) =>
     contact.toLowerCase().startsWith(searchQuery.toLowerCase())
   );
 
   return (
     <View style={styles.container}>
+      <BackButton navigation={navigation} />
+
       <View style={styles.bubbleContainer}>
         <View style={styles.chatBubble}>
           <Text style={styles.chatText}>How much?</Text>
+          <View style={styles.bubbleTailLeft} />
         </View>
+
         <View style={styles.inputBubbleContainer}>
           <TextInput
             style={styles.inputBubble}
             placeholder="$0.00"
-            placeholderTextColor="#aaa"
+            placeholderTextColor={theme.colours.textLight}
             keyboardType="numeric"
             value={amount}
             onChangeText={setAmount}
             onSubmitEditing={handleNext}
           />
+          <View style={styles.bubbleTailRight} />
         </View>
+
         {step >= 2 && (
           <View style={styles.chatBubble}>
             <Text style={styles.chatText}>With who?</Text>
+            <View style={styles.bubbleTailLeft} />
           </View>
         )}
       </View>
@@ -81,8 +95,8 @@ export default function NewPayment({ navigation }) {
         <View style={styles.searchContainer}>
           <TextInput
             style={styles.searchInput}
-            placeholder="&#x1F50E;&#xFE0E; Search contacts..."
-            placeholderTextColor="#aaa"
+            placeholder="Search contacts..."
+            placeholderTextColor="#000"
             value={searchQuery}
             onChangeText={setSearchQuery}
           />
@@ -107,12 +121,11 @@ export default function NewPayment({ navigation }) {
         </ScrollView>
       )}
 
-        {step >= 2 && selectedContacts.length > 0 && (
+      {step >= 2 && selectedContacts.length > 0 && (
         <TouchableOpacity style={styles.finishButton} onPress={handleFinish}>
-            <Text style={styles.finishButtonText}>DONE</Text>
+          <Text style={styles.finishButtonText}>DONE</Text>
         </TouchableOpacity>
-        )}
-
+      )}
     </View>
   );
 }
@@ -121,48 +134,83 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.colours.primary,
-    padding: 20,
+    padding: theme.spacing.medium,
   },
   bubbleContainer: {
     flexDirection: 'column',
     alignItems: 'flex-start',
+    marginTop: theme.spacing.medium,
   },
   chatBubble: {
-    backgroundColor: '#fff',
+    backgroundColor: theme.colours.secondary,
     padding: 15,
-    borderRadius: 20,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    borderBottomRightRadius: 20,
+    borderBottomLeftRadius: 20,
     alignSelf: 'flex-start',
-    marginBottom: 10,
-  },
-  chatText: {
-    fontSize: 18,
-    color: '#000',
+    marginBottom: 20,
+    position: 'relative',
   },
   inputBubbleContainer: {
     alignSelf: 'flex-end',
-    marginBottom: 10,
+    position: 'relative',
+    marginBottom: 20,
   },
   inputBubble: {
-    backgroundColor: '#fff',
-    padding: 10,
-    borderRadius: 20,
-    fontSize: 18,
-    color: '#000',
+    backgroundColor: 'black',
+    padding: 15,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    color: theme.colours.textLight,
+    fontSize: theme.fonts.medium,
+    fontFamily: theme.fonts.primary,
+  },
+  bubbleTailLeft: {
+    position: 'absolute',
+    bottom: -10,
+    left: 15,
+    width: 0,
+    height: 0,
+    borderTopWidth: 10,
+    borderTopColor: theme.colours.secondary,
+    borderLeftWidth: 10,
+    borderLeftColor: 'transparent',
+    borderRightWidth: 10,
+    borderRightColor: 'transparent',
+  },
+  bubbleTailRight: {
+    position: 'absolute',
+    bottom: -10,
+    right: 15,
+    width: 0,
+    height: 0,
+    borderTopWidth: 10,
+    borderTopColor: theme.colours.textDark,
+    borderLeftWidth: 10,
+    borderLeftColor: 'transparent',
+    borderRightWidth: 10,
+    borderRightColor: 'transparent',
+  },
+  chatText: {
+    fontFamily: theme.fonts.primary,
+    fontSize: theme.fonts.medium,
+    color: theme.colours.textDark,
   },
   userBubble: {
     alignSelf: 'flex-end',
-    backgroundColor: '#fff',
-    padding: 15,
-    borderRadius: 20,
-    marginBottom: 10,
     flexDirection: 'row',
     flexWrap: 'wrap',
+    marginBottom: 20,
+    fontFamily: theme.fonts.primary,
   },
   selectedContactBubble: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#ddd',
-    padding: 5,
+    padding: 8,
     borderRadius: 15,
     margin: 5,
   },
@@ -173,28 +221,28 @@ const styles = StyleSheet.create({
     marginRight: 5,
   },
   contactName: {
-    fontSize: 16,
-    color: '#000',
+    fontSize: 14,
+    color: theme.colours.textDark,
     marginRight: 5,
+    fontFamily: theme.fonts.primary,
   },
   removeIcon: {
-    fontSize: 16,
+    fontSize: 14,
     color: 'red',
   },
   searchContainer: {
     marginBottom: 10,
-    border: 1,
-    borderColor: 'grey'
   },
   searchInput: {
-    backgroundColor: 'none',
+    backgroundColor: theme.colours.secondary,
     padding: 10,
     borderRadius: 10,
     fontSize: 16,
-    color: '#000',
+    color: theme.colours.textDark,
+    fontFamily: theme.fonts.primary,
   },
   contactList: {
-    maxHeight: 200,
+    maxHeight: 250,
     marginTop: 10,
   },
   contactItem: {
@@ -202,32 +250,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 10,
     marginVertical: 5,
-    backgroundColor: '#333',
+    backgroundColor: theme.colours.primary,
     borderRadius: 10,
   },
   contactText: {
-    color: '#fff',
+    color: theme.colours.textDark,
     marginLeft: 10,
+    fontFamily: theme.fonts.primary,
   },
   finishButton: {
     marginTop: 20,
     padding: 15,
-    backgroundColor: '#fff',
+    backgroundColor: theme.colours.secondary,
     borderRadius: 20,
     alignItems: 'center',
-    justifyContent: 'center',
     alignSelf: 'center',
     width: 150,
-    shadowColor: '#000',
+    shadowColor: theme.colours.shadow,
     shadowOpacity: 0.2,
     shadowOffset: { width: 0, height: 2 },
     elevation: 3,
   },
-  
   finishButtonText: {
-    color: '#ff69b4',
-    fontWeight: 'bold',
-    fontSize: 18,
+    color: theme.colours.primary,
+    fontFamily: theme.fonts.primary,
+    fontSize: theme.fonts.medium,
   },
-  
 });

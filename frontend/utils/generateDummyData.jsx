@@ -1,3 +1,4 @@
+import { v4 as uuid } from 'uuid';
 import names from './names';
 import paymentReasons from './paymentReasons';
 
@@ -24,6 +25,7 @@ export const generateDummyData = (count) => {
       : `$${getRandomAmount()} from @${getRandomElement(names)} for ${getRandomElement(paymentReasons)}`;
     
     return {
+      id: uuid(),
       title,
       date: getRandomDate(),
       reminder: type === 'pending' ? getRandomReminder() : null,

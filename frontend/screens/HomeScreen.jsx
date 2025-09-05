@@ -8,12 +8,15 @@ import { Swipeable } from 'react-native-gesture-handler';
 import logo from '../assets/logo.png';
 import bin from '../assets/bin.png';
 import options from '../assets/options.png';
+import user from '../assets/user.png';
 
 export default function HomeScreen() {
   const [filter, setFilter] = useState('pending');
   const [transactions, setTransactions] = useState([]);
   const [activeSwipeIndex, setActiveSwipeIndex] = useState(null);
   const [cardHeights, setCardHeights] = useState({});
+  const [hasLoaded, setHasLoaded] = useState(false);
+
   const swipeableRefs = useRef({});
   const navigation = useNavigation();
   const route = useRoute();
@@ -21,24 +24,28 @@ export default function HomeScreen() {
   useEffect(() => {
     if (route.params?.newTransactions) {
       setTransactions((prev) => [...route.params.newTransactions, ...prev]);
+      setHasLoaded(true);
     }
 
     if (route.params?.updatedTransaction) {
-      setTransactions((prev) =>
-        prev.map((item) =>
-          item.date === route.params.updatedTransaction.date
-            ? route.params.updatedTransaction
-            : item
-        )
-      );
+      const updated = route.params.updatedTransaction;
+      setTransactions((prev) => {
+        const matchExists = prev.some((item) => item.id === updated.id);
+        return matchExists
+          ? prev.map((item) => item.id === updated.id ? updated : item)
+          : prev;
+      });
+      setHasLoaded(true);
     }
   }, [route.params?.newTransactions, route.params?.updatedTransaction]);
 
   useEffect(() => {
-    if (transactions.length === 0) {
+    if (transactions.length === 0 && !hasLoaded) {
       setTransactions(generateDummyData(30));
+      setHasLoaded(true);
     }
-  }, []);
+  }, [transactions, hasLoaded]);
+
 
   const filteredTransactions = transactions.filter((item) =>
     filter === 'pending'
@@ -48,6 +55,7 @@ export default function HomeScreen() {
       : item.type === 'sent'
   );
 
+  
   const handleDelete = (indexToDelete) => {
     setTransactions((prev) => prev.filter((_, i) => i !== indexToDelete));
   };
@@ -61,6 +69,10 @@ export default function HomeScreen() {
     setCardHeights(prev => ({ ...prev, [index]: height }));
   };
 
+  console.log('All transactions:', transactions);
+  console.log('Filtered:', filteredTransactions);
+
+
   return (
     <View style={styles.container}>
       <ScrollView
@@ -69,7 +81,16 @@ export default function HomeScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={true}
       >
-        <Image source={logo} style={styles.logo} resizeMode="contain" />
+          <View style={styles.header}>
+            <Image source={logo} style={styles.logo} />
+            <View style={styles.userWrapper}>
+              <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+                <Image source={user} style={styles.user} />
+              </TouchableOpacity>
+            </View>
+          </View>
+
+
         <TopNav filter={filter} setFilter={setFilter} />
 
         {filteredTransactions.map((item, index) => (
@@ -168,11 +189,31 @@ const styles = StyleSheet.create({
     fontSize: theme.fonts.medium,
     fontFamily: theme.fonts.primary,
   },
+  header: {
+    position: 'relative',
+    height: 100,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   logo: {
     width: 100,
     height: 100,
-    alignSelf: 'center',
-    marginVertical: 20,
+  },
+  userWrapper: {
+    position: 'absolute',
+    right: 20,
+    top: 20,
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
+  },
+  user: {
+    position: 'absolute',
+    right: 20,
+    width: 30,
+    height: 30,
   },
   card: {
     paddingTop: 12,

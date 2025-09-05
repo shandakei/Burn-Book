@@ -6,16 +6,18 @@ import theme from '../styles/theme';
 import BackButton from '../components/BackButton';
 import names from '../utils/names';
 
-// Parse UI card title
 const parseTitle = (title) => {
-  const match = title.match(/Owe\s\$(\d+\.\d{2})\sto\s@(\w+)\sfor\s(.+)/i);
-  if (!match) return { amount: '', who: '', reason: '' };
+  const amountMatch = title.match(/\$(\d+(\.\d{2})?)/);
+  const whoMatch = title.match(/(?:to|from)\s+(@\w+)\s+for/i);
+  const reasonMatch = title.match(/for (.+)/);
+
   return {
-    amount: match[1],
-    who: match[2],
-    reason: match[3],
+    amount: amountMatch ? amountMatch[1] : '',
+    who: whoMatch ? `@${whoMatch[1].replace(/^@/, '')}` : '',
+    reason: reasonMatch ? reasonMatch[1] : '',
   };
 };
+
 
 export default function EditScreen() {
   const navigation = useNavigation();
@@ -24,7 +26,7 @@ export default function EditScreen() {
   const parsedTransaction = useMemo(() => parseTitle(transaction.title), [transaction.title]);
 
   const [amount, setAmount] = useState(parsedTransaction.amount);
-  const [who, setWho] = useState(parsedTransaction.who);
+  const [who, setWho] = useState(parsedTransaction.who?.replace(/^@/, '') || '');
   const [reason, setReason] = useState(parsedTransaction.reason);
   const [reminders, setReminders] = useState(!!transaction.reminder);
   const [frequency, setFrequency] = useState(transaction.frequency || 'Daily');
@@ -36,6 +38,7 @@ export default function EditScreen() {
     contact.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  
   return (
     <View style={styles.container}>
       <BackButton />
@@ -43,7 +46,7 @@ export default function EditScreen() {
 
       <View style={styles.section}>
         <Label text="How much:" />
-        <Editable value={amount} setValue={setAmount} />
+        <Editable value={`$${amount}`} setValue={setAmount} />
       </View>
 
       <View style={styles.section}>
@@ -52,7 +55,11 @@ export default function EditScreen() {
           onPress={() => setShowContacts(true)}
           style={styles.inputWrapper}
         >
-          <Text style={styles.inputText}>{who || 'Select a contact'}</Text>
+          <Text style={styles.inputText}>
+            {who?.trim().length > 0 ? `@${who.replace(/^@/, '')}` : 'Select a contact'}
+          </Text>
+
+
         </TouchableOpacity>
       </View>
 
@@ -175,7 +182,9 @@ const styles = StyleSheet.create({
   },
   input: {
     fontSize: theme.fonts.medium,
-    fontFamily: theme.fonts.primary,
+    fontFamily: theme.fonts.mont,
+    fontWeight: 'bold',
+    textDecorationLine: 'underline',
     color: theme.colours.textDark,
     minWidth: 120,
     textAlign: 'right',
@@ -186,16 +195,25 @@ const styles = StyleSheet.create({
   },
   inputText: {
     fontSize: theme.fonts.medium,
+    fontFamily: theme.fonts.mont,
+    fontWeight: 'bold',
+    textDecorationLine: 'underline',
     color: theme.colours.textDark,
     textAlign: 'right',
     padding: theme.spacing.small,
-    backgroundColor: theme.colours.secondary,
-    borderRadius: theme.borderRadius.small,
+    backgroundColor: 'transparent',
+    borderRadius: 0,
+    padding: 0,
     minWidth: 120,
   },
   picker: {
     width: 120,
     color: theme.colours.textDark,
+    fontFamily: theme.fonts.mont,
+    fontWeight: 'bold',
+    textDecorationLine: 'underline',
+    borderWidth: 0,
+    backgroundColor: 'transparent',
   },
   doneButton: {
     backgroundColor: theme.colours.secondary,
@@ -249,7 +267,7 @@ const styles = StyleSheet.create({
     marginTop: theme.spacing.medium,
     backgroundColor: theme.colours.secondary,
     padding: theme.spacing.small,
-    borderRadius: theme.borderRadius.small,
+    borderRadius: theme.borderRadius.medium,
     alignItems: 'center',
   },
   closeButtonText: {

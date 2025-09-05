@@ -30,6 +30,7 @@ import SettleScreen from './screens/SettleScreen.jsx';
 import NewPayment from './screens/NewPayment';
 import Review from './screens/Review.jsx';
 import EditScreen from './screens/EditScreen.jsx';
+import Login from './screens/Login.jsx';
 
 const Stack = createStackNavigator();
 
@@ -40,7 +41,8 @@ export default function App() {
     async function loadFonts() {
       await Font.loadAsync({
         'SilkScreen': require('./assets/fonts/Silkscreen-Regular.ttf'),
-        'PressStart2P': require('./assets/fonts/PressStart2P-Regular.ttf'),
+        'PressStart2P': require('./assets/fonts/PressStart2P-Regular.ttf'), 
+        'Montserrat-Thin': require('./assets/fonts/Montserrat-Thin.ttf'),
       });
       setFontsLoaded(true);
 
@@ -66,7 +68,8 @@ export default function App() {
         <Stack.Screen name="Settle" component={SettleScreen} />
         <Stack.Screen name="NewPayment" component={NewPayment} />
         <Stack.Screen name="Review" component={Review} />
-        <Stack.Screen name="EditScreen" component={EditScreen} />        
+        <Stack.Screen name="EditScreen" component={EditScreen} />
+        <Stack.Screen name="Login" component={Login} />
       </Stack.Navigator>
     </NavigationContainer>
   );

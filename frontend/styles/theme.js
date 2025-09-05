@@ -22,6 +22,7 @@ const theme = {
     fonts: {
       primary: 'SilkScreen, Courier New',
       header: 'PressStart2P, Arial',
+      mont: 'Montserrat-Thin',
       regular: 16,
       medium: 18,
       large: 24,
