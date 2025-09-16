@@ -1,0 +1,21 @@
+{
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "lang": "en",
+  "name": "BurnBook",
+  "short_name": "BurnBook",
+  "start_url": "/?utm_source=web_app_manifest",
+  "orientation": "portrait",
+  "related_applications": [
+    {
+      "platform": "itunes",
+      "id": "com.yourcompany.pinkpays"
+    },
+    {
+      "platform": "play",
+      "url": "http://play.google.com/store/apps/details?id=com.yourcompany.pinkpays",
+      "id": "com.yourcompany.pinkpays"
+    }
+  ],
+  "prefer_related_applications": true
+}

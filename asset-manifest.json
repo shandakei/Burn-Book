@@ -1,0 +1,27 @@
+{
+  "files": {
+    "main.js": "/Burn-Book/static/js/main.8de9964b.js",
+    "static/js/766.eef96a3c.js": "/Burn-Book/static/js/766.eef96a3c.js",
+    "static/media/Montserrat-Thin.ttf": "/Burn-Book/static/media/Montserrat-Thin.2492e16fb1c64e203c3c.ttf",
+    "static/media/PressStart2P-Regular.ttf": "/Burn-Book/static/media/PressStart2P-Regular.21503c6a5385ab41dde9.ttf",
+    "static/media/default-profile-image.png": "/Burn-Book/static/media/default-profile-image.ca3f83b76909a220a583.png",
+    "static/media/Silkscreen-Regular.ttf": "/Burn-Book/static/media/Silkscreen-Regular.e7e896209cf39b6670df.ttf",
+    "static/media/user.png": "/Burn-Book/static/media/user.47572794eea868068684.png",
+    "favicon.ico": "/Burn-Book/favicon.ico",
+    "static/media/logo.png": "/Burn-Book/static/media/logo.2576905959f4006d7257.png",
+    "index.html": "/Burn-Book/index.html",
+    "static/media/options.png": "/Burn-Book/static/media/options.56d7018e10530c677f1c.png",
+    "static/media/back.png": "/Burn-Book/static/media/back.168fe458c6b66eb21ef2.png",
+    "static/media/new-payment.png": "/Burn-Book/static/media/new-payment.3b9099dbcf81984582b9.png",
+    "favicon-32.png": "/Burn-Book/favicon-32.png",
+    "favicon-16.png": "/Burn-Book/favicon-16.png",
+    "manifest.json": "/Burn-Book/manifest.json",
+    "serve.json": "/Burn-Book/serve.json",
+    "main.8de9964b.js.map": "/Burn-Book/static/js/main.8de9964b.js.map",
+    "766.eef96a3c.js.map": "/Burn-Book/static/js/766.eef96a3c.js.map"
+  },
+  "entrypoints": [
+    "static/js/766.eef96a3c.js",
+    "static/js/main.8de9964b.js"
+  ]
+}
