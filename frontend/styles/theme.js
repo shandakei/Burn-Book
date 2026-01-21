@@ -18,6 +18,7 @@ const theme = {
     borderRadius: {
       small: 8,
       medium: 12,
+      large: 24,
     },
     fonts: {
       primary: 'SilkScreen, Courier New',
